@@ -1,7 +1,7 @@
-# Glacier: deep blue-black, cool silver, an ethereal cyan, and one warm gold.
-# From Ondara, whose Glacier is Sora (https://github.com/Aejkatappaja/sora, MIT).
-name = "Glacier"
-wallpaper = "cinematic-teal-lobby-wallpaper.png"
+# Sora: the sky before dawn. Deep blue-black, cool silver, one ethereal cyan.
+# From https://soratheme.com/ (https://github.com/Aejkatappaja/sora, MIT).
+name = "Sora"
+wallpaper = "0-sora-sky.png"
 mode = "dark"
 
 accent = "#80c8e0"
@@ -34,6 +34,11 @@ bright_blue = "#98d8f0"
 bright_magenta = "#c4b4e8"
 
 cursor = "#80c8e0"
+
+# Success, failure, and changes: Sora's diagnostic colors.
+success = "#68a888"
+error = "#c46c78"
+warning = "#c8a860"
 
 # Editor shades for Vim and Neovim, from Sora's own Neovim palette.
 comment = "#586478"

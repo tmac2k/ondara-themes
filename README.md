@@ -19,7 +19,7 @@ submodule isn't there (a curl install or a source tarball).
 | `catppuccin-latte` | Catppuccin Latte | light | Catppuccin's light flavor |
 | `gruvbox` | Gruvbox | dark | |
 | `rose-pine` | Rosé Pine | light | Rosé Pine Dawn |
-| `glacier` | Glacier | dark | deep blue-black and an ethereal cyan, from [Sora](https://soratheme.com/) |
+| `sora` | Sora | dark | the sky before dawn: deep blue-black, cool silver and an ethereal cyan, from [Sora](https://soratheme.com/) |
 | `night-shift` | Night Shift | dark | dark teal on teal-black, with cinematic teal wallpapers |
 | `solaris-dark` | Solaris - Dark | dark | the purple CDE desktop of Sun's Solaris workstations |
 | `solaris-light` | Solaris - Light | light | its daytime twin: Rosé Pine Dawn's paper and ink, with its purple as the accent |
