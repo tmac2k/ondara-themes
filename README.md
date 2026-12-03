@@ -38,6 +38,7 @@ themes/<id>/
   neovim.lua                optional: a LazyVim spec naming a colorscheme plugin
 templates/*.tpl             app configs every platform renders from a palette
 tools/check.py              validates all of the above
+tools/make-*.py             redraw the generated wallpapers (standard library only)
 ```
 
 ### colors.toml
