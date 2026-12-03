@@ -5,7 +5,8 @@ Run as: python3 tools/check.py
 Standard library only (Python 3.8+), so it runs on stock macOS and Linux.
 
 - Each themes/<id>/ has a colors.toml with a name, a mode, and only valid
-  colors (or gradients, for *_border keys), plus at least one wallpaper.
+  colors (or gradients, for *_border keys), plus at least one wallpaper; an
+  optional wallpaper key names the one the theme starts on.
 - Each template uses only the placeholder forms every platform's renderer
   understands ({{ key }} and {{ readable color background ratio }}), and only
   keys from the palette contract in README.md.
@@ -24,7 +25,7 @@ GRADIENT_STOP = re.compile(r"^(rgba?\([0-9a-fA-F]{6}([0-9a-fA-F]{2})?\)|0x[0-9a-
 IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 
 # Keys a theme's colors.toml may set that are not colors.
-TEXT_KEYS = {"name", "mode"}
+TEXT_KEYS = {"name", "mode", "wallpaper"}
 
 # Every key a resolved palette has (each platform's resolver fills in the ones
 # a theme leaves out), plus the variables each renderer adds.
@@ -84,6 +85,8 @@ def check_theme(folder):
         elif not HEX.match(value):
             error(colors, f"{key} is not a color: {value}")
     backgrounds = folder / "backgrounds"
+    if "wallpaper" in values and not (backgrounds / values["wallpaper"]).is_file():
+        error(colors, f"wallpaper {values['wallpaper']} is not in backgrounds/")
     images = [p for p in backgrounds.iterdir() if p.suffix.lower() in IMAGES] if backgrounds.is_dir() else []
     if not images:
         error(folder, "no wallpapers in backgrounds/")
