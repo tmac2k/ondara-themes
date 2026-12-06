@@ -1,7 +1,7 @@
 # Sora: the sky before dawn. Deep blue-black, cool silver, one ethereal cyan.
 # From https://soratheme.com/ (https://github.com/Aejkatappaja/sora, MIT).
 name = "Sora"
-wallpaper = "0-sora-sky.png"
+wallpaper = "1-glow.png"
 mode = "dark"
 
 accent = "#80c8e0"

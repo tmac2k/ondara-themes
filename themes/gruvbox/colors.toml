@@ -1,6 +1,7 @@
 # Gruvbox Dark.
 name = "Gruvbox"
 mode = "dark"
+wallpaper = "gruvbox-05-painterly.jpg"
 
 accent = "#d79921"
 selection = "#504945"

@@ -1,6 +1,7 @@
 # Catppuccin Latte, the light flavor.
 name = "Catppuccin Latte"
 mode = "light"
+wallpaper = "catppuccin-latte-03-anime-landscape.jpg"
 
 accent = "#1e66f5"
 selection = "#acb0be"

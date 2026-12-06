@@ -1,6 +1,7 @@
 # Catppuccin Mocha.
 name = "Catppuccin"
 mode = "dark"
+wallpaper = "catppuccin-03-anime-landscape.jpg"
 
 accent = "#89b4fa"
 selection = "#45475a"

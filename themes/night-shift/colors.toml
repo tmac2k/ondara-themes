@@ -2,6 +2,7 @@
 # muted teal accent, under the same teal wallpapers as Hackerman.
 name = "Night Shift"
 mode = "dark"
+wallpaper = "1-glow.png"
 
 accent = "#3a9e9e"
 selection = "#1d3a3e"
