@@ -94,8 +94,30 @@ starts there too. `tools/check.py` holds every theme to this, and the
 ## Omarchy
 
 Every theme can be used in [Omarchy](https://omarchy.org). Each one goes in
-as `ondara-<id>` (`ondara-tokyo-night`, shown as "Ondara Tokyo Night"), so none
-clashes with Omarchy's own themes of the same name.
+as `ondara-<id>` (`ondara-dracula`, shown as "Ondara Dracula"), except the
+themes that share a name with one Omarchy ships. Those go in under a name of
+their own, so Ondara's Nord never reads as Omarchy's Nord:
+
+| Theme | In Omarchy | Palette |
+| --- | --- | --- |
+| `catppuccin` | `ondara-lavender-dusk` | Catppuccin Mocha |
+| `catppuccin-latte` | `ondara-lavender-dawn` | Catppuccin Latte |
+| `everforest` | `ondara-mossbank` | Everforest, as Omarchy has it |
+| `everforest-light` | `ondara-mossbank-light` | Everforest Light |
+| `flexoki-light` | `ondara-parchment` | Flexoki Light |
+| `gruvbox` | `ondara-ember` | Gruvbox |
+| `gruvbox-light` | `ondara-ember-light` | Gruvbox Light |
+| `hackerman` | `ondara-mainframe` | Omarchy's Hackerman |
+| `kanagawa` | `ondara-ukiyo` | Kanagawa |
+| `kanagawa-lotus` | `ondara-ukiyo-day` | Kanagawa Lotus |
+| `nord` | `ondara-fjord` | Nord |
+| `rose-pine` | `ondara-petal` | Rosé Pine Dawn |
+| `tokyo-night` | `ondara-shibuya` | Tokyo Night |
+| `tokyo-night-day` | `ondara-shibuya-day` | Tokyo Night Day |
+| `white` | `ondara-chalk` | Ondara's own White |
+
+The light and day themes follow their dark sibling's new name, so each pair
+stays together. The list lives in `OMARCHY_NAMES` in `tools/export-omarchy.py`.
 
 ### Installing them on Omarchy
 
@@ -106,7 +128,7 @@ else):
 git clone --depth 1 https://github.com/tmac2k/ondara-themes.git
 cd ondara-themes
 python3 tools/export-omarchy.py ~/.config/omarchy/themes          # all 33 themes
-python3 tools/export-omarchy.py ~/.config/omarchy/themes nord     # or only some
+python3 tools/export-omarchy.py ~/.config/omarchy/themes dracula  # or only some
 ```
 
 Then pick one in Omarchy's theme menu (**Super + Ctrl + Shift + Space**, or
@@ -114,7 +136,7 @@ Then pick one in Omarchy's theme menu (**Super + Ctrl + Shift + Space**, or
 terminal:
 
 ```sh
-omarchy-theme-set ondara-tokyo-night
+omarchy-theme-set ondara-neon
 ```
 
 Each theme starts on its usual Ondara wallpaper; Omarchy's background
@@ -122,7 +144,9 @@ switcher (**Super + Ctrl + Space**) steps through the rest.
 
 To update, `git pull` and run the exporter again: it replaces the `ondara-*`
 folders it wrote and leaves everything else alone (it stops rather than
-overwrite an `ondara-<id>` folder it didn't write). To remove them, switch to
+overwrite an `ondara-*` folder it didn't write). A folder it wrote under a
+theme's old name, such as `ondara-nord` from 0.5.0, is removed when the theme
+is exported under its new one. To remove them, switch to
 another theme and delete the folders:
 
 ```sh

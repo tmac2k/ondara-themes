@@ -3,10 +3,14 @@
 
     python3 tools/export-omarchy.py <folder> [<id> ...]
     python3 tools/export-omarchy.py ~/.config/omarchy/themes      every theme, straight into Omarchy
+    python3 tools/export-omarchy.py --renames                     print "old new" for each renamed theme
 
-Standard library only. Each theme becomes <folder>/ondara-<id>/ ("Ondara Tokyo
-Night" in Omarchy's picker, so it never clashes with Omarchy's own Tokyo
-Night), holding:
+Standard library only. Each theme becomes <folder>/ondara-<name>/, where
+<name> is its id ("Ondara Dracula" in Omarchy's picker), except for a theme
+whose name Omarchy ships a theme of too: that one goes in under its own
+Omarchy name (OMARCHY_NAMES below), so Ondara's Nord is "Ondara Fjord" and
+never reads as Omarchy's Nord. An <id> argument may be either name. The folder
+holds:
 
   colors.toml   every key Omarchy's templates use, filled in the way Ondara
                 fills them, so a theme looks the same in Omarchy as in Ondara
@@ -20,7 +24,9 @@ Night), holding:
                 written here, but drops it from a theme installed from git)
 
 A folder that is already there is replaced only if this tool wrote it (it
-holds a .ondara-export file); anything else stops the export.
+holds a .ondara-export file); anything else stops the export. A folder this
+tool wrote under a theme's old name (ondara-nord, before the rename) is
+removed when that theme is exported under its new one.
 """
 import math
 import os
@@ -44,7 +50,38 @@ red yellow orange green cyan blue magenta brown
 bright_red bright_yellow bright_green bright_cyan bright_blue bright_magenta
 """.split()
 
+# Themes that share a name with one of Omarchy's own, and the name each goes
+# in under there instead. A light or day sibling follows its dark theme, so
+# the pair stays recognisable. The palette each is based on is in README.md.
+OMARCHY_NAMES = {
+    "catppuccin": "lavender-dusk",
+    "catppuccin-latte": "lavender-dawn",
+    "everforest": "mossbank",
+    "everforest-light": "mossbank-light",
+    "flexoki-light": "parchment",
+    "gruvbox": "ember",
+    "gruvbox-light": "ember-light",
+    "hackerman": "mainframe",
+    "kanagawa": "ukiyo",
+    "kanagawa-lotus": "ukiyo-day",
+    "nord": "fjord",
+    "rose-pine": "petal",
+    "tokyo-night": "shibuya",
+    "tokyo-night-day": "shibuya-day",
+    "white": "chalk",
+}
+
 HEX = re.compile(r"^#?([0-9a-fA-F]{3}|[0-9a-fA-F]{6}|[0-9a-fA-F]{8})$")
+
+
+def omarchy_name(theme_id):
+    """The name a theme goes in under in Omarchy, without the ondara- prefix."""
+    return OMARCHY_NAMES.get(theme_id, theme_id)
+
+
+def title(name):
+    """A folder name as Omarchy's picker shows it: fjord-day is Fjord Day."""
+    return " ".join(w.capitalize() for w in name.split("-"))
 
 
 def parse_toml(path):
@@ -127,8 +164,12 @@ def hypr_color(color):
 
 def colors_toml(theme_id, values):
     mode, p = palette(values)
+    name = values.get("name", theme_id)
+    shown = title(omarchy_name(theme_id))
+    first = (f"# Ondara {shown}: Ondara's {name} theme" if theme_id in OMARCHY_NAMES
+             else f"# Ondara's {name} theme")
     lines = [
-        f"# Ondara's {values.get('name', theme_id)} theme, from ondara-themes {version()}",
+        f"{first}, from ondara-themes {version()}",
         "# (tools/export-omarchy.py). Edit the theme there, not here.",
         f'mode = "{mode}"',
         "",
@@ -153,7 +194,7 @@ def export(theme_id, out):
     folder = THEMES / theme_id
     values = parse_toml(folder / "colors.toml")
     mode, text = colors_toml(theme_id, values)
-    dest = out / f"{PREFIX}{theme_id}"
+    dest = out / f"{PREFIX}{omarchy_name(theme_id)}"
     if dest.exists() and not (dest / MARKER).is_file():
         raise SystemExit(f"{dest} is there and was not written by this tool; move it away first")
     tmp = out / f".{dest.name}.tmp"
@@ -170,6 +211,9 @@ def export(theme_id, out):
     if dest.exists():
         shutil.rmtree(dest)
     os.replace(tmp, dest)
+    old = out / f"{PREFIX}{theme_id}"
+    if old != dest and (old / MARKER).is_file():
+        shutil.rmtree(old)
     return dest
 
 
@@ -177,8 +221,14 @@ def main(argv):
     if not argv or argv[0] in ("-h", "--help"):
         print(__doc__.strip())
         return 0 if argv else 2
+    if argv[0] == "--renames":
+        for theme_id, name in sorted(OMARCHY_NAMES.items()):
+            print(f"{PREFIX}{theme_id} {PREFIX}{name}")
+        return 0
     out = Path(argv[0]).expanduser()
-    ids = argv[1:] or sorted(p.name for p in THEMES.iterdir() if (p / "colors.toml").is_file())
+    by_name = {name: theme_id for theme_id, name in OMARCHY_NAMES.items()}
+    ids = list(dict.fromkeys(by_name.get(i, i) for i in argv[1:]))
+    ids = ids or sorted(p.name for p in THEMES.iterdir() if (p / "colors.toml").is_file())
     unknown = [i for i in ids if not (THEMES / i / "colors.toml").is_file()]
     if unknown:
         print(f"no such theme: {' '.join(unknown)}", file=sys.stderr)
@@ -186,7 +236,7 @@ def main(argv):
     out.mkdir(parents=True, exist_ok=True)
     for theme_id in ids:
         print(export(theme_id, out))
-    print(f"Exported {len(ids)} theme(s) to {out}; in Omarchy: omarchy-theme-set ondara-<id>", file=sys.stderr)
+    print(f"Exported {len(ids)} theme(s) to {out}; in Omarchy: omarchy-theme-set ondara-<name>", file=sys.stderr)
     return 0
 
 
