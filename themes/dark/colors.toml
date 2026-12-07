@@ -6,7 +6,7 @@
 # rose, peach, amber, sand, and sage. The accent is the coral.
 name = "Dark"
 mode = "dark"
-wallpaper = "0-plain.png"
+wallpaper = "0-0_0-plain.png"
 
 accent = "#d4706a"
 selection = "#3a3a3a"

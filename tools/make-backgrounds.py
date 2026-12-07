@@ -11,6 +11,7 @@ Standard library only; the palette comes from lib/palette.awk.
 """
 import math
 import os
+from pathlib import Path
 import struct
 import subprocess
 import sys
@@ -40,6 +41,13 @@ def gradient_colors(p):
         if t.startswith("rgba(") or t.startswith("rgb("):
             colors.append(rgb(t[t.index("(") + 1:t.index("(") + 7]))
     return colors or [rgb(p["accent"]), rgb(p["blue"])]
+
+
+def target(out, name):
+    """Where to write a wallpaper: the one a theme starts on is named 0-0_<name>
+    (so it sorts first everywhere, Omarchy included), and is redrawn under that name."""
+    start = Path(out) / f"0-0_{name}"
+    return start if start.exists() else Path(out) / name
 
 
 def png(path, pixels):
@@ -90,8 +98,9 @@ def make(theme):
         "2-drift.png": draw(bg, [(0.8, 0.2, 0.6, blue, s * 0.8), (0.25, 0.75, 0.7, last, s * 0.7), (0.6, 0.6, 0.4, first, s * 0.5)]),
     }
     for name, pixels in images.items():
-        png(os.path.join(out, name), pixels)
-        print(f"themes/{theme}/backgrounds/{name}")
+        path = target(out, name)
+        png(path, pixels)
+        print(f"themes/{theme}/backgrounds/{path.name}")
 
 
 if __name__ == "__main__":

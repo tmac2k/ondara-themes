@@ -25,6 +25,9 @@ def png(name, w, h, color):
     def chunk(kind, data):
         return struct.pack(">I", len(data)) + kind + data + struct.pack(">I", zlib.crc32(kind + data) & 0xffffffff)
 
+    # The wallpaper a theme starts on is named 0-0_<name> (see README).
+    if os.path.exists(os.path.join(OUT, "0-0_" + name)):
+        name = "0-0_" + name
     with open(os.path.join(OUT, name), "wb") as f:
         f.write(b"\x89PNG\r\n\x1a\n")
         f.write(chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)))

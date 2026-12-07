@@ -6,11 +6,16 @@ Standard library only (Python 3.8+), so it runs on stock macOS and Linux.
 
 - Each themes/<id>/ has a colors.toml with a name, a mode, and only valid
   colors (or gradients, for *_border keys), plus at least one wallpaper; an
-  optional wallpaper key names the one the theme starts on.
+  optional wallpaper key names the one the theme starts on, which is then the
+  only file named 0-0_<name>, so it sorts first in every locale and Omarchy,
+  which starts on the first file by name, starts there too.
+- Each theme exports to Omarchy (tools/export-omarchy.py) with every key
+  Omarchy's templates use.
 - Each template uses only the placeholder forms every platform's renderer
   understands ({{ key }} and {{ readable color background ratio }}), and only
   keys from the palette contract in README.md.
 """
+import importlib.util
 import re
 import sys
 from pathlib import Path
@@ -26,6 +31,9 @@ IMAGES = {".png", ".jpg", ".jpeg", ".webp"}
 
 # Keys a theme's colors.toml may set that are not colors.
 TEXT_KEYS = {"name", "mode", "wallpaper"}
+
+# The prefix of the wallpaper a theme starts on.
+START = "0-0_"
 
 # Every key a resolved palette has (each platform's resolver fills in the ones
 # a theme leaves out), plus the variables each renderer adds.
@@ -90,6 +98,17 @@ def check_theme(folder):
     images = [p for p in backgrounds.iterdir() if p.suffix.lower() in IMAGES] if backgrounds.is_dir() else []
     if not images:
         error(folder, "no wallpapers in backgrounds/")
+    starts = sorted(p.name for p in images if p.name.startswith(START))
+    if "wallpaper" in values and not values["wallpaper"].startswith(START):
+        error(colors, f"wallpaper {values['wallpaper']} must be named {START}{values['wallpaper']}")
+    for name in starts:
+        if name != values.get("wallpaper"):
+            error(backgrounds / name, f"only the wallpaper colors.toml names may start with {START}")
+    if "wallpaper" in values and images:
+        # Byte order (the C locale) is the strictest: if it sorts first here, it does everywhere.
+        first = min(p.name.encode() for p in images).decode()
+        if first != values["wallpaper"]:
+            error(colors, f"wallpaper {values['wallpaper']} does not sort first ({first} does)")
     for p in backgrounds.iterdir() if backgrounds.is_dir() else []:
         if p.is_file() and p.suffix.lower() not in IMAGES:
             error(p, "not an image")
@@ -123,6 +142,15 @@ def main():
             if name in names:
                 error(folder, f"same name as {names[name]}: {name}")
             names[name] = folder.name
+    spec = importlib.util.spec_from_file_location("export_omarchy", ROOT / "tools" / "export-omarchy.py")
+    exporter = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(exporter)
+    for folder in folders:
+        if (folder / "colors.toml").is_file():
+            try:
+                exporter.colors_toml(folder.name, exporter.parse_toml(folder / "colors.toml"))
+            except (ValueError, KeyError) as e:
+                error(folder, f"does not export to Omarchy: {e}")
     templates = sorted(TEMPLATES.glob("*.tpl"))
     if not templates:
         error(TEMPLATES, "no templates")

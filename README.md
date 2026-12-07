@@ -54,11 +54,12 @@ submodule isn't there (a curl install or a source tarball).
 VERSION                     this release (also the git tag, vX.Y.Z)
 themes/<id>/
   colors.toml               the palette: the single source of truth
-  backgrounds/              wallpapers, used in file name order
+  backgrounds/              wallpapers, used in file name order; the one it starts on is 0-0_<name>
   neovim.lua                optional: a LazyVim spec naming a colorscheme plugin
 templates/*.tpl             app configs every platform renders from a palette
 tools/check.py              validates all of the above
 tools/make-*.py             redraw generated wallpapers (make-gradient-backgrounds.py needs Pillow)
+tools/export-omarchy.py     write the themes out as Omarchy themes
 ```
 
 ### colors.toml
@@ -69,7 +70,7 @@ Flat `key = "value"` lines, compatible with Omarchy's `colors.toml`, plus a
 ```toml
 name = "Rosé Pine"
 mode = "light"                # or "dark"
-wallpaper = "0-glow.png"      # optional: the wallpaper it starts on (else the first by name)
+wallpaper = "0-0_0-glow.png"  # optional: the wallpaper it starts on (else the first by name)
 accent = "#d7827e"
 background = "#faf4ed"        # also dark_background, darker_background, lighter_background
 foreground = "#575279"        # also dark_foreground, light_foreground, bright_foreground
@@ -82,38 +83,65 @@ the rest the same way (blends of the background and foreground, One Dark hues
 when a theme has none, ANSI `color0`–`color15` from the hues), so a minimal
 theme still renders.
 
-### Templates
+The wallpaper a theme starts on is named `0-0_` followed by its usual name
+(`0-0_tokyo-night-02-pixel-art.jpg`), and `wallpaper` names it. That makes it
+the first file by name in every locale, including the C locale's byte order
+(where `0-plain.png` would beat a plain `00_` prefix), so Omarchy, which
+starts on a theme's first wallpaper by name and shows it as the preview,
+starts there too. `tools/check.py` holds every theme to this, and the
+`make-*.py` tools redraw such a file under its `0-0_` name.
 
-Shared templates: `ghostty.conf`, `btop.theme`, `vim-colors.vim`,
-`neovim-colors.lua`, `vscode-theme.json`, and `starship-palette.toml` (the
-prompt's colors, which each platform puts under `[palettes.ondara]` of its
-own Starship layout).
+## Omarchy
 
-So that every platform's renderer can fill them, a shared template uses only
-two placeholder forms:
+Every theme can be used in [Omarchy](https://omarchy.org). Each one goes in
+as `ondara-<id>` (`ondara-tokyo-night`, shown as "Ondara Tokyo Night"), so none
+clashes with Omarchy's own themes of the same name.
 
-| Placeholder | Becomes |
-| --- | --- |
-| `{{ key }}` | the palette's value for `key` |
-| `{{ readable color background 4.5 }}` | `color`, nudged toward black or white just far enough to reach that WCAG contrast against `background` |
+### Installing them on Omarchy
 
-The keys are the resolved palette (see `PALETTE` in `tools/check.py`) and
-these render variables, which each platform supplies:
+On the Omarchy machine, in a terminal (it needs `git` and `python3`, nothing
+else):
 
-| Variable | |
-| --- | --- |
-| `theme_name` | the theme's name |
-| `theme_type`, `mode` | `dark` or `light` |
-| `transparent` | `1` when editors leave the background to the terminal by default, else `0` |
-| `btop_main_bg` | empty to let the terminal's background show through btop, else a color |
+```sh
+git clone --depth 1 https://github.com/tmac2k/ondara-themes.git
+cd ondara-themes
+python3 tools/export-omarchy.py ~/.config/omarchy/themes          # all 33 themes
+python3 tools/export-omarchy.py ~/.config/omarchy/themes nord     # or only some
+```
 
-Templates for things only one platform has (the GNOME Shell menu, OmniWM's
-borders, the macOS launcher) live in that platform's repository.
+Then pick one in Omarchy's theme menu (**Super + Ctrl + Shift + Space**, or
+**Super + Ctrl + T**), where they're listed as "Ondara …", or from the
+terminal:
+
+```sh
+omarchy-theme-set ondara-tokyo-night
+```
+
+Each theme starts on its usual Ondara wallpaper; Omarchy's background
+switcher (**Super + Ctrl + Space**) steps through the rest.
+
+To update, `git pull` and run the exporter again: it replaces the `ondara-*`
+folders it wrote and leaves everything else alone (it stops rather than
+overwrite an `ondara-<id>` folder it didn't write). To remove them, switch to
+another theme and delete the folders:
+
+```sh
+rm -rf ~/.config/omarchy/themes/ondara-*
+```
+
+### What's in an exported theme
+
+- `colors.toml` with every key Omarchy's templates use, filled in as Ondara
+  fills them, so the theme looks the same in both (Omarchy fills a missing
+  key its own way otherwise)
+- `backgrounds/`, the theme's wallpapers
+- `light.mode` for a light theme, for Omarchy releases from before `mode =`
+- `neovim.lua` when the theme has one
 
 ## Changing a theme
 
 1. Edit `themes/<id>/colors.toml`, add wallpapers, or change a template.
-2. `python3 tools/check.py`
+2. `python3 tools/check.py` (a new starting wallpaper is renamed `0-0_<name>`)
 3. Bump `VERSION`, commit, and tag `vX.Y.Z`.
 4. In each platform repository, run `scripts/pin-themes.sh X.Y.Z`. It moves
    the submodule to the tag and records the release tarball's SHA-256 in

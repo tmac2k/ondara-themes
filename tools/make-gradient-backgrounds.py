@@ -18,6 +18,13 @@ ROOT = Path(__file__).resolve().parents[1]
 W, H = 480, 300
 
 
+def target(out, name):
+    """Where to write a wallpaper: the one a theme starts on is named 0-0_<name>
+    (so it sorts first everywhere, Omarchy included), and is redrawn under that name."""
+    start = Path(out) / f"0-0_{name}"
+    return start if start.exists() else Path(out) / name
+
+
 def colors(theme_id: str) -> dict[str, str]:
     """A theme's colors.toml: flat key = "value" lines."""
     text = (ROOT / "themes" / theme_id / "colors.toml").read_text()
@@ -58,13 +65,13 @@ def make(theme_id: str, v: dict[str, str]) -> None:
     s = 0.4 if light else 0.5
     out = ROOT / "themes" / theme_id / "backgrounds"
     out.mkdir(parents=True, exist_ok=True)
-    Image.new("RGB", (W, H), bg).save(out / "0-plain.png", optimize=True)
-    render(deep, [(acc, 0.15, 0.12, 0.9, s), (mag, 0.88, 0.95, 0.9, s)]).save(out / "1-glow.png", optimize=True)
-    render(deep, [(acc, 0.5, 1.1, 1.2, s + 0.1)]).save(out / "2-horizon.png", optimize=True)
+    Image.new("RGB", (W, H), bg).save(target(out, "0-plain.png"), optimize=True)
+    render(deep, [(acc, 0.15, 0.12, 0.9, s), (mag, 0.88, 0.95, 0.9, s)]).save(target(out, "1-glow.png"), optimize=True)
+    render(deep, [(acc, 0.5, 1.1, 1.2, s + 0.1)]).save(target(out, "2-horizon.png"), optimize=True)
     render(bg, [(warm, 0.25, 0.72, 0.8, s * 0.8), (cyan, 0.85, 0.15, 0.8, s * 0.8),
-                (mag, 0.62, 0.58, 0.6, s * 0.6)]).save(out / "3-drift.png", optimize=True)
+                (mag, 0.62, 0.58, 0.6, s * 0.6)]).save(target(out, "3-drift.png"), optimize=True)
     render(bg, [(cyan, 0.0, 0.0, 1.0, s * 0.45)], linear=(deep, tuple(
-        deep[i] + (acc[i] - deep[i]) * (0.35 if light else 0.4) for i in range(3)))).save(out / "4-sweep.png", optimize=True)
+        deep[i] + (acc[i] - deep[i]) * (0.35 if light else 0.4) for i in range(3)))).save(target(out, "4-sweep.png"), optimize=True)
 
 
 if __name__ == "__main__":
