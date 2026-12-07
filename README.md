@@ -15,38 +15,46 @@ submodule isn't there (a curl install or a source tarball).
 | Folder | Name | Mode | |
 | --- | --- | --- | --- |
 | `neon` | Neon | dark | black, with violet running to cyan, and neon city wallpapers. The default |
-| `catppuccin` | Catppuccin | dark | Catppuccin Mocha |
-| `catppuccin-latte` | Catppuccin Latte | light | Catppuccin's light flavor |
-| `gruvbox` | Gruvbox | dark | |
-| `rose-pine` | Rosé Pine | light | Rosé Pine Dawn |
+| `lavender-dusk` | Lavender Dusk | dark | Catppuccin Mocha |
+| `lavender-dawn` | Lavender Dawn | light | Catppuccin Latte |
+| `ember` | Ember | dark | Gruvbox |
+| `petal` | Petal | light | Rosé Pine Dawn |
 | `sora` | Sora | dark | the sky before dawn: deep blue-black, cool silver and an ethereal cyan, from [Sora](https://soratheme.com/) |
 | `night-shift` | Night Shift | dark | dark teal on teal-black, with cinematic teal wallpapers |
 | `solaris-dark` | Solaris - Dark | dark | the purple CDE desktop of Sun's Solaris workstations |
 | `solaris-light` | Solaris - Light | light | its daytime twin: Rosé Pine Dawn's paper and ink, with its purple as the accent |
-| `everforest` | Everforest | dark | Omarchy's forest-green palette, on a plain backdrop |
-| `white` | White | light | Braun-style off-white and black ink with one signal orange |
+| `mossbank` | Mossbank | dark | Omarchy's Everforest palette, on a plain backdrop |
+| `chalk` | Chalk | light | Braun-style off-white and black ink with one signal orange |
 | `dark` | Dark | dark | monochrome grays, with system blue only as the accent |
-| `hackerman` | Hackerman | dark | Omarchy's green-on-navy terminal palette, with the teal wallpapers |
+| `mainframe` | Mainframe | dark | Omarchy's Hackerman: green on navy, with the teal wallpapers |
 | `ayu-mirage` | Ayu Mirage | dark | |
 | `dracula` | Dracula | dark | |
-| `everforest-light` | Everforest Light | light | |
-| `flexoki-light` | Flexoki Light | light | |
+| `mossbank-light` | Mossbank Light | light | Everforest Light |
+| `parchment` | Parchment | light | Flexoki Light |
 | `github-dark` | GitHub Dark | dark | |
 | `github-light` | GitHub Light | light | |
-| `gruvbox-light` | Gruvbox Light | light | |
-| `kanagawa` | Kanagawa | dark | |
-| `kanagawa-lotus` | Kanagawa Lotus | light | |
+| `ember-light` | Ember Light | light | Gruvbox Light |
+| `ukiyo` | Ukiyo | dark | Kanagawa |
+| `ukiyo-day` | Ukiyo Day | light | Kanagawa Lotus |
 | `monokai-pro` | Monokai Pro | dark | |
 | `night-owl` | Night Owl | dark | |
 | `nightfox` | Nightfox | dark | |
-| `nord` | Nord | dark | |
+| `fjord` | Fjord | dark | Nord |
 | `one-dark` | One Dark | dark | |
 | `one-light` | One Light | light | |
 | `palenight` | Material Palenight | dark | |
 | `solarized-dark` | Solarized Dark | dark | |
 | `solarized-light` | Solarized Light | light | |
-| `tokyo-night` | Tokyo Night | dark | |
-| `tokyo-night-day` | Tokyo Night Day | light | |
+| `shibuya` | Shibuya | dark | Tokyo Night |
+| `shibuya-day` | Shibuya Day | light | Tokyo Night Day |
+
+Themes built on a well-known palette that has a name of its own (Nord, Tokyo
+Night, Gruvbox and the rest) go by Ondara names, so none shares a name with
+the original or with the theme Omarchy ships for it; the last column says which
+palette each is based on. Up to 0.6.0 those themes were named after the
+palette (`nord`, `tokyo-night`, …): `RENAMED` in `tools/export-omarchy.py`
+maps each old id to its new one, and each platform moves a saved choice and
+added wallpapers over.
 
 ## Layout
 
@@ -68,7 +76,7 @@ Flat `key = "value"` lines, compatible with Omarchy's `colors.toml`, plus a
 `name` for people and an optional `wallpaper`:
 
 ```toml
-name = "Rosé Pine"
+name = "Petal"
 mode = "light"                # or "dark"
 wallpaper = "0-0_0-glow.png"  # optional: the wallpaper it starts on (else the first by name)
 accent = "#d7827e"
@@ -84,7 +92,7 @@ when a theme has none, ANSI `color0`–`color15` from the hues), so a minimal
 theme still renders.
 
 The wallpaper a theme starts on is named `0-0_` followed by its usual name
-(`0-0_tokyo-night-02-pixel-art.jpg`), and `wallpaper` names it. That makes it
+(`0-0_shibuya-02-pixel-art.jpg`), and `wallpaper` names it. That makes it
 the first file by name in every locale, including the C locale's byte order
 (where `0-plain.png` would beat a plain `00_` prefix), so Omarchy, which
 starts on a theme's first wallpaper by name and shows it as the preview,
@@ -94,30 +102,7 @@ starts there too. `tools/check.py` holds every theme to this, and the
 ## Omarchy
 
 Every theme can be used in [Omarchy](https://omarchy.org). Each one goes in
-as `ondara-<id>` (`ondara-dracula`, shown as "Ondara Dracula"), except the
-themes that share a name with one Omarchy ships. Those go in under a name of
-their own, so Ondara's Nord never reads as Omarchy's Nord:
-
-| Theme | In Omarchy | Palette |
-| --- | --- | --- |
-| `catppuccin` | `ondara-lavender-dusk` | Catppuccin Mocha |
-| `catppuccin-latte` | `ondara-lavender-dawn` | Catppuccin Latte |
-| `everforest` | `ondara-mossbank` | Everforest, as Omarchy has it |
-| `everforest-light` | `ondara-mossbank-light` | Everforest Light |
-| `flexoki-light` | `ondara-parchment` | Flexoki Light |
-| `gruvbox` | `ondara-ember` | Gruvbox |
-| `gruvbox-light` | `ondara-ember-light` | Gruvbox Light |
-| `hackerman` | `ondara-mainframe` | Omarchy's Hackerman |
-| `kanagawa` | `ondara-ukiyo` | Kanagawa |
-| `kanagawa-lotus` | `ondara-ukiyo-day` | Kanagawa Lotus |
-| `nord` | `ondara-fjord` | Nord |
-| `rose-pine` | `ondara-petal` | Rosé Pine Dawn |
-| `tokyo-night` | `ondara-shibuya` | Tokyo Night |
-| `tokyo-night-day` | `ondara-shibuya-day` | Tokyo Night Day |
-| `white` | `ondara-chalk` | Ondara's own White |
-
-The light and day themes follow their dark sibling's new name, so each pair
-stays together. The list lives in `OMARCHY_NAMES` in `tools/export-omarchy.py`.
+as `ondara-<id>` (`ondara-fjord`, shown as "Ondara Fjord").
 
 ### Installing them on Omarchy
 
@@ -145,7 +130,7 @@ switcher (**Super + Ctrl + Space**) steps through the rest.
 To update, `git pull` and run the exporter again: it replaces the `ondara-*`
 folders it wrote and leaves everything else alone (it stops rather than
 overwrite an `ondara-*` folder it didn't write). A folder it wrote under a
-theme's old name, such as `ondara-nord` from 0.5.0, is removed when the theme
+theme's old id, such as `ondara-nord` from 0.5.0, is removed when the theme
 is exported under its new one. To remove them, switch to
 another theme and delete the folders:
 

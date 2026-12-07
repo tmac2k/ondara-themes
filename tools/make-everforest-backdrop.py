@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Draws the Everforest theme's wallpaper into themes/everforest/backgrounds/.
+"""Draws the Mossbank (Everforest) theme's wallpaper into themes/mossbank/backgrounds/.
 
 Just one image: a plain #2c353a field, no gradient or texture. Run it again
 if the color ever changes:
@@ -13,7 +13,7 @@ import struct
 import zlib
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-OUT = os.path.join(ROOT, "themes", "everforest", "backgrounds")
+OUT = os.path.join(ROOT, "themes", "mossbank", "backgrounds")
 W, H = 1920, 1080
 COLOR = (0x2c, 0x35, 0x3a)
 
@@ -33,7 +33,7 @@ def png(name, w, h, color):
         f.write(chunk(b"IHDR", struct.pack(">IIBBBBB", w, h, 8, 2, 0, 0, 0)))
         f.write(chunk(b"IDAT", zlib.compress(raw, 9)))
         f.write(chunk(b"IEND", b""))
-    print(f"themes/everforest/backgrounds/{name}")
+    print(f"themes/mossbank/backgrounds/{name}")
 
 
 if __name__ == "__main__":
