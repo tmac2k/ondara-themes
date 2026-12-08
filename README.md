@@ -21,6 +21,7 @@ submodule isn't there (a curl install or a source tarball).
 | `petal` | Petal | light | Rosé Pine Dawn |
 | `sora` | Sora | dark | the sky before dawn: deep blue-black, cool silver and an ethereal cyan, from [Sora](https://soratheme.com/) |
 | `night-shift` | Night Shift | dark | dark teal on teal-black, with cinematic teal wallpapers |
+| `haze` | Haze | dark | teal-black with cyan running to sodium orange, and rain-city and desert-haze wallpapers |
 | `solaris-dark` | Solaris - Dark | dark | the purple CDE desktop of Sun's Solaris workstations |
 | `solaris-light` | Solaris - Light | light | its daytime twin: Rosé Pine Dawn's paper and ink, with its purple as the accent |
 | `mossbank` | Mossbank | dark | Omarchy's Everforest palette, on a plain backdrop |
@@ -112,7 +113,7 @@ else):
 ```sh
 git clone --depth 1 https://github.com/tmac2k/ondara-themes.git
 cd ondara-themes
-python3 tools/export-omarchy.py ~/.config/omarchy/themes          # all 33 themes
+python3 tools/export-omarchy.py ~/.config/omarchy/themes          # all 34 themes
 python3 tools/export-omarchy.py ~/.config/omarchy/themes dracula  # or only some
 ```
 

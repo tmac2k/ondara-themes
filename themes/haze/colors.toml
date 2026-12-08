@@ -1,0 +1,53 @@
+# Haze: a rain-soaked teal city at night running into orange desert dust.
+# Teal-black backgrounds, pale bone ink, a sodium-orange accent and a cold
+# cyan as its counterweight.
+name = "Haze"
+mode = "dark"
+wallpaper = "0-0_haze-01-teal-orange-monolith.png"
+
+accent = "#f28c38"
+selection = "#1d3a40"
+muted = "#5a7578"
+
+background = "#0b1416"
+dark_background = "#081013"
+darker_background = "#050a0c"
+lighter_background = "#15262a"
+
+foreground = "#d6dcd8"
+dark_foreground = "#8fa3a3"
+light_foreground = "#e6ebe7"
+bright_foreground = "#f6f3ec"
+
+red = "#e0503c"
+green = "#5fb3a1"
+yellow = "#f2b84b"
+orange = "#f28c38"
+blue = "#3aa6c9"
+magenta = "#c97a9e"
+cyan = "#2ec4c4"
+brown = "#8a5a3c"
+bright_red = "#f2735f"
+bright_green = "#82cdbb"
+bright_yellow = "#ffd27a"
+bright_orange = "#ffab5e"
+bright_blue = "#6cc4e0"
+bright_magenta = "#e29ab9"
+bright_cyan = "#6ee0dc"
+
+cursor = "#f28c38"
+
+# Success is the teal, failure a hot ember red, changes the amber.
+success = "#5fb3a1"
+error = "#e0503c"
+warning = "#f2b84b"
+
+# Editor shades for Vim and Neovim.
+comment = "#4e6a6e"
+shade = "#101c1f"
+dim_background = "#081013"
+diff_background = "#0f2226"
+
+# Window borders: cyan at the top left to orange at the bottom right.
+hyprland_active_border = "rgba(2ec4c4ff) rgba(f28c38ff) 45deg"
+inactive_border = "#15262a"
